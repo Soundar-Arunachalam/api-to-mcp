@@ -24,7 +24,25 @@ export async function loadSpec(
     );
   }
 
-  return { api, baseUrl: expandServerVariables(api.servers[0]) };
+  const raw = expandServerVariables(api.servers[0]);
+
+  // A spec can declare a relative server URL (e.g. "/api/v3"); resolve it
+  // against the spec's own location when it was loaded over HTTP, otherwise
+  // there is no origin to anchor it to.
+  if (!isAbsoluteUrl(raw)) {
+    if (!isAbsoluteUrl(specLocation)) {
+      throw new Error(
+        `Spec declares a relative server URL ("${raw}") and was loaded from a local file. Pass --base-url to set the API origin.`,
+      );
+    }
+    return { api, baseUrl: new URL(raw, specLocation).toString() };
+  }
+
+  return { api, baseUrl: raw };
+}
+
+function isAbsoluteUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value);
 }
 
 /** Substitute each `{variable}` in a server template with its default value. */

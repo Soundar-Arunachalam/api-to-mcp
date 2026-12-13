@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- `--transport stdio|http|sse` flag (default `stdio`, fully backwards compatible).
+- Streamable HTTP transport (the current MCP HTTP standard) at `POST /mcp`, running stateless so instances scale without sticky sessions ([ADR 0002](docs/adr/0002-stateless-streamable-http.md)).
+- Legacy SSE transport for older clients at `GET /sse` + `POST /messages` ([ADR 0004](docs/adr/0004-legacy-sse-transport.md)).
+- `--host` (default `127.0.0.1`) and `--port` (default `3000`) flags for the network transports ([ADR 0001](docs/adr/0001-transport-selection-and-defaults.md)).
+
+### Fixed
+
+- Specs declaring relative server URLs (e.g. `/api/v3`) now resolve against the spec's own URL when loaded over HTTP, and fail with a clear message telling you to pass `--base-url` when loaded from a local file — previously the relative path silently became the base URL and every call failed.
+
 ## [0.1.2] - 2026-12-13
 
 ### Added
