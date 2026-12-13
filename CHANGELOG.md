@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `api-to-mcp` CLI that converts any OpenAPI 3.0/3.1 spec (local file or URL, JSON or YAML) into a runnable `stdio` MCP server.
+- `@persistblue/api-to-mcp` CLI that converts any OpenAPI 3.0/3.1 spec (local file or URL, JSON or YAML) into a runnable `stdio` MCP server.
 - Automatic `$ref` dereferencing and base-URL resolution (with `--base-url` override and server-variable defaults).
 - Dynamic tool generation from `operationId` (sanitized, deduplicated) with Zod input schemas covering path params, query params, and JSON request bodies.
 - `Authorization: Bearer <API_TOKEN>` attachment from the environment.

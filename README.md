@@ -1,4 +1,4 @@
-# api-to-mcp
+# @persistblue/api-to-mcp
 
 Convert any [OpenAPI](https://spec.openapis.org/) 3.0/3.1 spec — local file or URL, JSON or YAML — into a runnable [MCP](https://modelcontextprotocol.io/) server over `stdio`. Every matching operation becomes an MCP tool the LLM can call.
 
@@ -7,13 +7,13 @@ Requires Node.js 20+.
 ## Install
 
 ```sh
-npm install -g api-to-mcp
+npm install -g @persistblue/api-to-mcp
 ```
 
 Or run it without installing:
 
 ```sh
-npx api-to-mcp --spec https://petstore3.swagger.io/api/v3/openapi.json
+npx -y @persistblue/api-to-mcp --spec https://petstore3.swagger.io/api/v3/openapi.json
 ```
 
 ## Usage
@@ -49,7 +49,7 @@ All logs go to **stderr**; **stdout** is reserved for the MCP protocol.
   "mcpServers": {
     "petstore": {
       "command": "npx",
-      "args": ["-y", "api-to-mcp", "--spec", "https://petstore3.swagger.io/api/v3/openapi.json"],
+      "args": ["-y", "@persistblue/api-to-mcp", "--spec", "https://petstore3.swagger.io/api/v3/openapi.json"],
       "env": { "API_TOKEN": "your-token" }
     }
   }
@@ -65,7 +65,7 @@ All logs go to **stderr**; **stdout** is reserved for the MCP protocol.
   "mcpServers": {
     "petstore": {
       "command": "npx",
-      "args": ["-y", "api-to-mcp", "--spec", "https://petstore3.swagger.io/api/v3/openapi.json"],
+      "args": ["-y", "@persistblue/api-to-mcp", "--spec", "https://petstore3.swagger.io/api/v3/openapi.json"],
       "env": { "API_TOKEN": "your-token" }
     }
   }
