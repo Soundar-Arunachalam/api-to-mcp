@@ -10,6 +10,9 @@ Requires Node.js 20+.
 npm install -g @persistblue/api-to-mcp
 ```
 
+Also available on [GitHub Packages](https://github.com/Soundar-Arunachalam?tab=packages) as `@soundar-arunachalam/api-to-mcp` (requires authenticating npm with a GitHub token).
+```
+
 Or run it without installing:
 
 ```sh

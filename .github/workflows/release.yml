@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   release:
@@ -37,3 +38,14 @@ jobs:
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # GitHub Packages requires the scope to match the repo owner, so the
+      # package is published under a different name than on npm.
+      - name: Publish to GitHub Packages
+        run: |
+          echo '@soundar-arunachalam:registry=https://npm.pkg.github.com' >> .npmrc
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> .npmrc
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));p.name='@soundar-arunachalam/api-to-mcp';fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
