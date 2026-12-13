@@ -16,6 +16,6 @@ jobs:
         run: |
           echo "--- is api-to-mcp taken? ---"
           curl -s -o /tmp/pkg.json -w "HTTP %{http_code}\n" https://registry.npmjs.org/api-to-mcp
-          head -c 300 /tmp/pkg.json; echo
+          jq '{maintainers, latest: .dist-tags.latest, published_by: .versions[.dist-tags.latest]._npmUser}' /tmp/pkg.json
           echo "--- token whoami ---"
           npm whoami --registry=https://registry.npmjs.org/ && echo "token OK"
